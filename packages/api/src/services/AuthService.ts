@@ -1,6 +1,9 @@
 import { supabase } from '../config/supabase.js';
 import { User, AuthResponse, SignupResult } from '@istqb-app/shared';
 
+// Versión de los Términos y la Política de privacidad que acepta el usuario al registrarse
+export const TERMS_VERSION = '2026-12-11';
+
 // URL de la aplicación frontend (para redirecciones de email)
 const APP_URL = process.env.APP_URL || 'http://localhost:3000';
 
@@ -8,10 +11,20 @@ export class AuthService {
   /**
    * Registra un nuevo usuario
    */
-  static async signup(email: string, password: string, fullName: string): Promise<SignupResult> {
+  static async signup(
+    email: string,
+    password: string,
+    fullName: string,
+    acceptedTerms = false
+  ): Promise<SignupResult> {
     // Validación
     if (!email || !password || !fullName) {
       throw { statusCode: 400, message: 'Email, password, and full name are required' };
+    }
+
+    // Autorización previa, expresa e informada (Ley 1581 de 2012): sin aceptación no hay registro
+    if (!acceptedTerms) {
+      throw { statusCode: 400, message: 'You must accept the terms and the privacy policy' };
     }
 
     // Crear usuario en Supabase Auth con redirectTo para email de confirmación
@@ -22,6 +35,9 @@ export class AuthService {
         emailRedirectTo: `${APP_URL}/auth/callback`,
         data: {
           full_name: fullName,
+          // Evidencia de la autorización: fecha y versión de los textos aceptados
+          accepted_terms_at: new Date().toISOString(),
+          terms_version: TERMS_VERSION,
         },
       },
     });

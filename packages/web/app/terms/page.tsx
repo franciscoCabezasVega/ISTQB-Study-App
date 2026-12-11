@@ -6,7 +6,9 @@ import { Card } from '@/components/Card';
 import { useTranslation } from '@/lib/useTranslation';
 
 const REPO_URL = 'https://github.com/franciscoCabezasVega/istqb-study-app';
-const SECTIONS = ['s1', 's2', 's3', 's4', 's5', 's6'] as const;
+const SECTIONS = ['s1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10'] as const;
+// Secciones cuyo texto termina en «…repositorio:» y llevan el enlace al final.
+const LINK_SECTIONS: ReadonlySet<string> = new Set(['s6', 's10']);
 
 export default function TermsPage() {
   const { t } = useTranslation();
@@ -26,7 +28,7 @@ export default function TermsPage() {
             </h2>
             <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
               {t(`legal.terms.${s}Body`)}
-              {s === 's6' && (
+              {LINK_SECTIONS.has(s) && (
                 <>
                   {' '}
                   <a

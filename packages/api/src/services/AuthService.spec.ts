@@ -99,7 +99,8 @@ describe('AuthService', () => {
       const result = await AuthService.signup(
         validSignupData.email,
         validSignupData.password,
-        validSignupData.fullName
+        validSignupData.fullName,
+        true
       );
 
       expect(supabase.auth.signUp).toHaveBeenCalledWith({
@@ -109,6 +110,8 @@ describe('AuthService', () => {
           emailRedirectTo: expect.any(String),
           data: {
             full_name: validSignupData.fullName,
+            accepted_terms_at: expect.any(String),
+            terms_version: '2026-12-11',
           },
         },
       });
@@ -139,7 +142,8 @@ describe('AuthService', () => {
       const result = await AuthService.signup(
         validSignupData.email,
         validSignupData.password,
-        validSignupData.fullName
+        validSignupData.fullName,
+        true
       );
 
       expect(result.confirmationRequired).toBe(true);
@@ -173,6 +177,20 @@ describe('AuthService', () => {
       });
     });
 
+    it('should reject signup when terms are not accepted', async () => {
+      await expect(
+        AuthService.signup(
+          validSignupData.email,
+          validSignupData.password,
+          validSignupData.fullName
+        )
+      ).rejects.toEqual({
+        statusCode: 400,
+        message: 'You must accept the terms and the privacy policy',
+      });
+      expect(supabase.auth.signUp).not.toHaveBeenCalled();
+    });
+
     it('should handle Supabase auth error', async () => {
       supabase.auth.signUp.mockResolvedValue({
         data: { user: null, session: null },
@@ -183,7 +201,8 @@ describe('AuthService', () => {
         AuthService.signup(
           validSignupData.email,
           validSignupData.password,
-          validSignupData.fullName
+          validSignupData.fullName,
+          true
         )
       ).rejects.toEqual({
         statusCode: 400,
@@ -201,7 +220,8 @@ describe('AuthService', () => {
         AuthService.signup(
           validSignupData.email,
           validSignupData.password,
-          validSignupData.fullName
+          validSignupData.fullName,
+          true
         )
       ).rejects.toEqual({
         statusCode: 500,
@@ -227,7 +247,8 @@ describe('AuthService', () => {
         AuthService.signup(
           validSignupData.email,
           validSignupData.password,
-          validSignupData.fullName
+          validSignupData.fullName,
+          true
         )
       ).rejects.toEqual({
         statusCode: 500,

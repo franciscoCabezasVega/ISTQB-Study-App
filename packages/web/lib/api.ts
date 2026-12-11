@@ -75,8 +75,8 @@ class APIClient {
   }
 
   // Auth endpoints
-  signup(email: string, password: string, fullName: string) {
-    return this.client.post('/auth/signup', { email, password, fullName });
+  signup(email: string, password: string, fullName: string, acceptedTerms: boolean) {
+    return this.client.post('/auth/signup', { email, password, fullName, acceptedTerms });
   }
 
   signin(email: string, password: string) {

@@ -51,6 +51,7 @@ export default function SignupPage() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [confirmationSent, setConfirmationSent] = useState(false);
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [passwordValidation, setPasswordValidation] = useState<PasswordValidation>({
     minLength: false,
     hasUppercase: false,
@@ -98,6 +99,13 @@ export default function SignupPage() {
       return;
     }
 
+    // Autorización previa y expresa para el tratamiento de datos
+    if (!acceptedTerms) {
+      setError(t('auth.acceptTermsRequired'));
+      setLoading(false);
+      return;
+    }
+
     // Validate passwords match
     if (password !== confirmPassword) {
       setError(t('auth.passwordsDoNotMatch'));
@@ -110,7 +118,7 @@ export default function SignupPage() {
     const fullName = formData.get('fullName') as string;
 
     try {
-      const { data } = await apiClient.signup(email, password, fullName);
+      const { data } = await apiClient.signup(email, password, fullName, acceptedTerms);
       
       // Si requiere confirmación de email, mostrar mensaje
       if (data.confirmationRequired || !data.session) {
@@ -340,6 +348,28 @@ export default function SignupPage() {
                 {t('auth.passwordsDoNotMatch')}
               </p>
             )}
+          </div>
+
+          <div className="flex items-start gap-3">
+            <input
+              id="acceptTerms"
+              type="checkbox"
+              checked={acceptedTerms}
+              onChange={(e) => setAcceptedTerms(e.target.checked)}
+              required
+              className="mt-1 h-5 w-5 shrink-0 rounded border-gray-300 text-indigo-600 focus:ring-2 focus:ring-indigo-500"
+            />
+            <label htmlFor="acceptTerms" className="text-sm text-gray-600 dark:text-gray-400">
+              {t('auth.acceptTermsPrefix')}{' '}
+              <Link href="/terms" target="_blank" className="text-blue-600 dark:text-blue-400 underline">
+                {t('auth.acceptTermsLink')}
+              </Link>{' '}
+              {t('auth.acceptTermsAnd')}{' '}
+              <Link href="/privacy" target="_blank" className="text-blue-600 dark:text-blue-400 underline">
+                {t('auth.acceptPrivacyLink')}
+              </Link>
+              {t('auth.acceptTermsSuffix')}
+            </label>
           </div>
 
           <Button

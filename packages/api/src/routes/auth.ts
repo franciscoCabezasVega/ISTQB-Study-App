@@ -10,8 +10,8 @@ const router = Router();
  */
 router.post('/signup', async (req, res, next) => {
   try {
-    const { email, password, fullName } = req.body;
-    const result = await AuthService.signup(email, password, fullName);
+    const { email, password, fullName, acceptedTerms } = req.body;
+    const result = await AuthService.signup(email, password, fullName, acceptedTerms === true);
     res.status(201).json(result);
   } catch (error) {
     next(error);
