@@ -36,6 +36,12 @@
     "/offline": {
       "to": "/offline.html"
     },
+    "/privacy": {
+      "to": "/privacy.html"
+    },
+    "/terms": {
+      "to": "/terms.html"
+    },
     "/progress": {
       "to": "/progress.html"
     },

@@ -19,6 +19,8 @@ const pages = [
   '/study/review',
   '/study/session',
   '/offline',
+  '/privacy',
+  '/terms',
 ];
 
 for (const path of pages) {

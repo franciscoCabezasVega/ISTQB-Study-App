@@ -22,7 +22,7 @@ export const Footer: React.FC = React.memo(() => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 sm:pb-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Columna 1: About */}
-          <div>
+          <div className="hidden md:block">
             <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-3">
               {t('footer.about')}
             </h3>
@@ -32,7 +32,7 @@ export const Footer: React.FC = React.memo(() => {
           </div>
 
           {/* Columna 2: Links útiles */}
-          <div>
+          <div className="hidden md:block">
             <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100 mb-3">
               {t('footer.links')}
             </h3>
@@ -123,13 +123,13 @@ export const Footer: React.FC = React.memo(() => {
               © {currentYear || '...'} ISTQB Study App. {t('footer.rights')}
             </p>
             <div className="flex items-center gap-4 text-xs text-gray-500 dark:text-gray-500">
-              <a href="#" className="inline-flex items-center min-h-11 sm:min-h-0 px-2 hover:text-blue-600 dark:hover:text-blue-400">
+              <Link href="/privacy" className="inline-flex items-center min-h-11 sm:min-h-0 px-2 hover:text-blue-600 dark:hover:text-blue-400">
                 {t('footer.privacy')}
-              </a>
+              </Link>
               <span>•</span>
-              <a href="#" className="inline-flex items-center min-h-11 sm:min-h-0 px-2 hover:text-blue-600 dark:hover:text-blue-400">
+              <Link href="/terms" className="inline-flex items-center min-h-11 sm:min-h-0 px-2 hover:text-blue-600 dark:hover:text-blue-400">
                 {t('footer.terms')}
-              </a>
+              </Link>
             </div>
           </div>
         </div>
