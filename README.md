@@ -114,7 +114,7 @@ istqb-study-app/
 - **PWA**: Custom Service Worker (offline support)
 
 ### DevOps & Tools
-- **Deployment**: Render
+- **Deployment**: AWS Amplify (Gen 3)
 - **CI/CD**: GitHub Actions
 - **Linting**: ESLint 9
 - **Type Checking**: TypeScript strict mode

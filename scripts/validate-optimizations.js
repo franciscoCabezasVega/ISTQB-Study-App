@@ -137,7 +137,7 @@ if (checks.failed === 0) {
   console.log('\n📝 Próximos pasos:');
   console.log('   1. npm run build');
   console.log('   2. npm run start');
-  console.log('   3. Ejecutar Lighthouse en https://istqb-frontend.onrender.com/');
+  console.log('   3. Ejecutar Lighthouse en https://istqb-study-app.amplify.app/');
   console.log('   4. Comparar métricas con reporte anterior\n');
   process.exit(0);
 } else {

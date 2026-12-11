@@ -1,0 +1,13 @@
+{
+  "name": "istqb-e2e",
+  "private": true,
+  "description": "Pruebas e2e (Playwright) contra el despliegue en Amplify",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}
