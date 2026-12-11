@@ -1,0 +1,13 @@
+{
+  "name": "istqb-study-app",
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build --workspace=packages/shared && npm run build --workspace=packages/web",
+    "output_directory": "packages/web/out"
+  },
+  "spa_fallback": "/index.html",
+  "env": {
+    "preview": {},
+    "production": {}
+  }
+}
