@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [1.5.0](https://github.com/franciscoCabezasVega/ISTQB-Study-App/compare/v1.4.2...v1.5.0) (2026-12-11)
+
+### ✨ Features
+
+* API ejecutable en Amplify (PORT/HOST) y amplify.jsonc con API y frontend en un solo dominio ([d12cc60](https://github.com/franciscoCabezasVega/ISTQB-Study-App/commit/d12cc60b747b8e11323f2a240e5ac24a07747fae))
+
 ## [1.4.2](https://github.com/franciscoCabezasVega/ISTQB-Study-App/compare/v1.4.1...v1.4.2) (2026-07-09)
 
 ### 🐛 Bug Fixes
