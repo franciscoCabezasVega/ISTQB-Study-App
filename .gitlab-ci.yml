@@ -18,6 +18,7 @@ stages:
   - validate
   - build
   - test
+  - e2e
   - security
 
 workflow:
@@ -75,6 +76,31 @@ test-web:
   needs: [type-check]
   script:
     - npm run test:run --workspace=packages/web --if-present
+
+# E2E contra el despliegue de Amplify (espejo de .github/workflows/e2e.yml).
+# No corre en cada push: solo a mano (botón «Run» del job) o desde un schedule
+# (CI/CD > Schedules). Usa las variables E2E_EMAIL y E2E_PASSWORD del proyecto.
+e2e:
+  stage: e2e
+  image: node:22
+  needs: []
+  variables:
+    E2E_BASE_URL: "https://istqb-study-app.amplify.app"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: manual
+      allow_failure: true
+  script:
+    - cd e2e
+    - npm ci
+    - npx playwright install --with-deps chromium
+    - npx playwright test
+  artifacts:
+    when: on_failure
+    paths:
+      - e2e/playwright-report/
+    expire_in: 7 days
 
 # Escaneos de seguridad con las plantillas oficiales de GitLab.
 include:
