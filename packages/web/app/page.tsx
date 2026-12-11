@@ -84,8 +84,8 @@ export default function Home() {
   return (
     <div className="space-y-10">
       <div className="text-center animate-fade-in-up">
-        <h1 className="text-4xl sm:text-5xl font-bold mb-3 tracking-tight">
-          {t('home.welcome').replace('{name}', user.full_name)}
+        <h1 className="text-3xl sm:text-5xl font-bold mb-3 tracking-tight">
+          {t('home.welcome').replace('{name}', user.full_name.trim().split(/\s+/)[0])}
         </h1>
         <p className="text-gray-500 dark:text-gray-400 text-lg">
           {t('home.subtitle')}

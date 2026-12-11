@@ -149,7 +149,7 @@ export default function ProgressPage() {
           </p>
         </Card>
 
-        <Card className="bg-purple-50 dark:bg-purple-900 p-4 sm:p-6 min-h-[110px] sm:min-h-[140px] flex flex-col justify-center">
+        <Card className="col-span-2 lg:col-span-1 bg-purple-50 dark:bg-purple-900 p-4 sm:p-6 min-h-[110px] sm:min-h-[140px] flex flex-col justify-center">
           <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{t('progress.topicsStudied')}</p>
           <p className="text-3xl sm:text-4xl font-bold text-purple-600 dark:text-purple-400">{stats.length}</p>
         </Card>

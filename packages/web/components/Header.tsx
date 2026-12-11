@@ -60,7 +60,6 @@ export const Header: React.FC = React.memo(() => {
         <div className="flex justify-between items-center">
           <Link href="/" className="text-xl sm:text-2xl font-bold text-blue-600 dark:text-blue-400 flex items-center gap-2 min-h-11 min-w-11">
             <span className="text-2xl">📚</span>
-            <span className="hidden xs:inline">ISTQB</span>
             <span className="max-[380px]:hidden">Study</span>
           </Link>
 
