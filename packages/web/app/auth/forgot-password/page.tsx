@@ -99,7 +99,7 @@ export default function ForgotPasswordPage() {
             </form>
 
             <p className="text-center text-gray-600 dark:text-gray-400 mt-4">
-              <Link href="/auth/signin" className="text-blue-600 font-bold">
+              <Link href="/auth/signin" className="text-indigo-600 font-bold">
                 {t('auth.backToSignIn')}
               </Link>
             </p>

@@ -42,7 +42,7 @@ function ReportRow({ report, t }: { report: UserReport; t: (key: string) => stri
         </div>
       </div>
       <span
-        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap ${STATUS_COLORS[report.status]}`}
+        className={`inline-flex w-fit items-center px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap ${STATUS_COLORS[report.status]}`}
       >
         {t(`report.status.${report.status}`)}
       </span>

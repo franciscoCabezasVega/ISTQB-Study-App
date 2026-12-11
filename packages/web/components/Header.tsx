@@ -45,8 +45,8 @@ export const Header: React.FC = React.memo(() => {
 
   const navLinkClass = React.useCallback((path: string) => {
     return isActive(path)
-      ? 'text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-600 dark:border-blue-400 pb-1'
-      : 'text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400';
+      ? 'text-indigo-600 dark:text-indigo-400 font-semibold border-b-2 border-indigo-600 dark:border-indigo-400 pb-1'
+      : 'text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400';
   }, [isActive]);
   
   // Verificar si estamos en páginas de autenticación o en home sin login
@@ -58,7 +58,7 @@ export const Header: React.FC = React.memo(() => {
     <header className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-b border-gray-200/60 dark:border-gray-700/50 sticky top-0 z-50 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <div className="flex justify-between items-center">
-          <Link href="/" className="text-xl sm:text-2xl font-bold text-blue-600 dark:text-blue-400 flex items-center gap-2 min-h-11 min-w-11">
+          <Link href="/" className="text-xl sm:text-2xl font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-2 min-h-11 min-w-11">
             <span className="text-2xl">📚</span>
             <span className="max-[380px]:hidden">Study</span>
           </Link>
@@ -89,7 +89,7 @@ export const Header: React.FC = React.memo(() => {
                     onClick={() => setShowDropdown(!showDropdown)}
                     className="flex items-center gap-2 hover:opacity-80 transition"
                   >
-                    <div className="w-10 h-10 rounded-full bg-blue-600 dark:bg-blue-500 flex items-center justify-center text-white font-semibold">
+                    <div className="w-10 h-10 rounded-full bg-indigo-600 dark:bg-indigo-500 flex items-center justify-center text-white font-semibold">
                       {getInitials(user.full_name)}
                     </div>
                     <svg className="w-4 h-4 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -200,28 +200,28 @@ export const Header: React.FC = React.memo(() => {
             <div className="flex flex-col space-y-2">
               <Link 
                 href="/study" 
-                className={`px-4 py-3 rounded-lg ${isActive('/study') ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 font-semibold' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+                className={`px-4 py-3 rounded-lg ${isActive('/study') ? 'bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 font-semibold' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'}`}
                 onClick={handleNavClick}
               >
                 📖 {t('nav.study')}
               </Link>
               <Link 
                 href="/exam" 
-                className={`px-4 py-3 rounded-lg ${isActive('/exam') ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 font-semibold' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+                className={`px-4 py-3 rounded-lg ${isActive('/exam') ? 'bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 font-semibold' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'}`}
                 onClick={handleNavClick}
               >
                 🎯 {t('nav.exam')}
               </Link>
               <Link 
                 href="/progress" 
-                className={`px-4 py-3 rounded-lg ${isActive('/progress') ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 font-semibold' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+                className={`px-4 py-3 rounded-lg ${isActive('/progress') ? 'bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 font-semibold' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'}`}
                 onClick={handleNavClick}
               >
                 📊 {t('nav.progress')}
               </Link>
               <Link 
                 href="/achievements" 
-                className={`px-4 py-3 rounded-lg ${isActive('/achievements') ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 font-semibold' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+                className={`px-4 py-3 rounded-lg ${isActive('/achievements') ? 'bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 font-semibold' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'}`}
                 onClick={handleNavClick}
               >
                 🏆 {t('nav.achievements')}

@@ -220,7 +220,7 @@ export default function SignupPage() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200"
+                className="absolute right-1 top-1/2 -translate-y-1/2 p-2.5 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200"
               >
                 {showPassword ? (
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -329,7 +329,7 @@ export default function SignupPage() {
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200"
+                className="absolute right-1 top-1/2 -translate-y-1/2 p-2.5 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200"
               >
                 {showConfirmPassword ? (
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -361,11 +361,11 @@ export default function SignupPage() {
             />
             <label htmlFor="acceptTerms" className="text-sm text-gray-600 dark:text-gray-400">
               {t('auth.acceptTermsPrefix')}{' '}
-              <Link href="/terms" target="_blank" className="text-blue-600 dark:text-blue-400 underline">
+              <Link href="/terms" target="_blank" className="text-indigo-600 dark:text-indigo-400 underline">
                 {t('auth.acceptTermsLink')}
               </Link>{' '}
               {t('auth.acceptTermsAnd')}{' '}
-              <Link href="/privacy" target="_blank" className="text-blue-600 dark:text-blue-400 underline">
+              <Link href="/privacy" target="_blank" className="text-indigo-600 dark:text-indigo-400 underline">
                 {t('auth.acceptPrivacyLink')}
               </Link>
               {t('auth.acceptTermsSuffix')}
@@ -385,7 +385,7 @@ export default function SignupPage() {
 
         <p className="text-center text-gray-600 dark:text-gray-400 mt-4">
           {t('auth.alreadyHaveAccount')}{' '}
-          <Link href="/auth/signin" className="text-blue-600 font-bold">
+          <Link href="/auth/signin" className="inline-block py-2.5 sm:py-0 text-indigo-600 font-bold">
             {t('auth.signinHere')}
           </Link>
         </p>

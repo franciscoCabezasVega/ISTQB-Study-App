@@ -59,7 +59,7 @@ test('service worker registrado tras cargar /', async ({ page }) => {
 });
 
 // Zonas táctiles: contra producción y contra un servidor local por igual.
-for (const path of ['/', '/auth/signin']) {
+for (const path of ['/', '/auth/signin', '/auth/signup']) {
   test(`zonas tactiles >=40x40 en ${path}`, async ({ page }) => {
     await page.goto(path);
     await page.waitForLoadState('networkidle');

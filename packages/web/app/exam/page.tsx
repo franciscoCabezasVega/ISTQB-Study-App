@@ -62,7 +62,7 @@ function ExamPageContent() {
   if (showInstructions) {
     return (
       <div className="max-w-4xl mx-auto space-y-6">
-        <h1 className="text-4xl font-bold">📋 {t('exam.detailedInstructions')}</h1>
+        <h1 className="text-3xl sm:text-4xl font-bold">📋 {t('exam.detailedInstructions')}</h1>
 
         <div className="space-y-4">
           <Card className="border-l-4 border-blue-500">
@@ -156,7 +156,7 @@ function ExamPageContent() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-8">
-      <h1 className="text-4xl font-bold">🎯 {t('exam.title')}</h1>
+      <h1 className="text-3xl sm:text-4xl font-bold">🎯 {t('exam.title')}</h1>
 
       <Card className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/30 dark:to-indigo-900/30">
         <h2 className="text-2xl font-bold mb-6">{t('exam.examInformation')}</h2>
@@ -202,17 +202,17 @@ function ExamPageContent() {
         </ul>
       </Card>
 
-      <div className="flex gap-4">
+      <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
         <Button
           variant="success"
           size="lg"
           onClick={() => setShowInstructions(true)}
           disabled={isLoading}
-          className="flex-1"
+          className="w-full sm:flex-1"
         >
           {isLoading ? t('exam.starting') : t('exam.startExam')}
         </Button>
-        <Button variant="secondary" size="lg" onClick={() => router.push('/study')}>
+        <Button variant="secondary" size="lg" onClick={() => router.push('/study')} className="w-full sm:w-auto">
           {t('exam.backToStudy')}
         </Button>
       </div>

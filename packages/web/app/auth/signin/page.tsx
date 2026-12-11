@@ -150,7 +150,7 @@ function SigninForm() {
                 id="rememberMe"
                 checked={rememberMeChecked}
                 onChange={(e) => setRememberMeChecked(e.target.checked)}
-                className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 dark:focus:ring-blue-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
+                className="w-4 h-4 text-indigo-600 bg-gray-100 border-gray-300 rounded focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600"
               />
               <label
                 htmlFor="rememberMe"
@@ -161,7 +161,7 @@ function SigninForm() {
             </div>
             <Link
               href="/auth/forgot-password"
-              className="inline-flex items-center min-h-11 sm:min-h-0 text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+              className="inline-flex items-center min-h-11 sm:min-h-0 text-sm text-indigo-600 hover:text-indigo-800 dark:text-indigo-400 dark:hover:text-indigo-300"
             >
               {t('auth.forgotPassword')}
             </Link>
@@ -180,7 +180,7 @@ function SigninForm() {
 
         <p className="text-center text-gray-600 dark:text-gray-400 mt-4">
           {t('auth.dontHaveAccount')}{' '}
-          <Link href="/auth/signup" className="inline-block py-2.5 sm:py-0 text-blue-600 font-bold">
+          <Link href="/auth/signup" className="inline-block py-2.5 sm:py-0 text-indigo-600 font-bold">
             {t('auth.signupHere')}
           </Link>
         </p>
