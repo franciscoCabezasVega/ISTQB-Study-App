@@ -1,7 +1,9 @@
 # Pipeline de GitLab (espejo del CI de GitHub Actions: .github/workflows/ci.yml).
 # El despliegue NO se hace desde aquí: lo hace Amplify desde GitHub (push a main).
 
-default:
+# Plantilla para los jobs de Node. No va en `default:` porque los jobs de
+# seguridad (SAST, Secret Detection) usan imágenes propias sin npm.
+.node:
   image: node:22
   cache:
     key:
@@ -33,17 +35,20 @@ variables:
   NEXT_PUBLIC_API_URL: "/api"
 
 type-check:
+  extends: .node
   stage: validate
   script:
     - npm run type-check
 
 lint:
+  extends: .node
   stage: validate
   allow_failure: true # igual que en GitHub (continue-on-error)
   script:
     - npm run lint
 
 build-backend:
+  extends: .node
   stage: build
   needs: [type-check]
   script:
@@ -51,18 +56,21 @@ build-backend:
     - test -d packages/api/dist
 
 build-frontend:
+  extends: .node
   stage: build
   needs: [type-check]
   script:
     - npm run build --workspace=packages/web
 
 test-api:
+  extends: .node
   stage: test
   needs: [type-check]
   script:
     - npm run test --workspace=packages/api --if-present
 
 test-web:
+  extends: .node
   stage: test
   needs: [type-check]
   script:
