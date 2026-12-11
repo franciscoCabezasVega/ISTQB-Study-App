@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [1.6.1](https://github.com/franciscoCabezasVega/ISTQB-Study-App/compare/v1.6.0...v1.6.1) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* **auth:** crea el perfil automáticamente al crearse un usuario en Supabase ([7a98516](https://github.com/franciscoCabezasVega/ISTQB-Study-App/commit/7a98516634d4b712db46b07a9aaaaed5aa11cb99))
+* **web:** las tarjetas respetan fondo, relleno y alto que define cada pantalla ([9754fab](https://github.com/franciscoCabezasVega/ISTQB-Study-App/commit/9754fab9ffa1f6917a627d6ddecca879a791fdb2))
+* **web:** zonas táctiles de 44px y cabecera sin desborde en móvil ([a3530ac](https://github.com/franciscoCabezasVega/ISTQB-Study-App/commit/a3530aca2b6af59629baad5a599c722e60d117c0))
+
 ## [1.6.0](https://github.com/franciscoCabezasVega/ISTQB-Study-App/compare/v1.5.0...v1.6.0) (2026-12-11)
 
 ### ✨ Features
