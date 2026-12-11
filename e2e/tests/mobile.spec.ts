@@ -58,13 +58,9 @@ test('service worker registrado tras cargar /', async ({ page }) => {
   expect(registered).toBe(true);
 });
 
-// Los cambios de tamaño de las zonas táctiles aún no están desplegados en producción:
-// contra producción (sin E2E_BASE_URL) queda en fixme; contra un servidor local corre de verdad.
-// Ejemplo: E2E_BASE_URL=http://127.0.0.1:3100 npx playwright test --project=mobile
-// Quitar el fixme cuando se despliegue.
+// Zonas táctiles: contra producción y contra un servidor local por igual.
 for (const path of ['/', '/auth/signin']) {
   test(`zonas tactiles >=40x40 en ${path}`, async ({ page }) => {
-    test.fixme(!process.env.E2E_BASE_URL, 'Cambios aún sin desplegar en producción');
     await page.goto(path);
     await page.waitForLoadState('networkidle');
     const targets = [
