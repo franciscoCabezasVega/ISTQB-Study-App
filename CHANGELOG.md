@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [1.8.1](https://github.com/franciscoCabezasVega/ISTQB-Study-App/compare/v1.8.0...v1.8.1) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* **web:** paleta índigo coherente con el botón principal y ajustes móviles del simulador ([60987d8](https://github.com/franciscoCabezasVega/ISTQB-Study-App/commit/60987d80fabddf08409191e34b26ead2afb58f3f))
+
 ## [1.8.0](https://github.com/franciscoCabezasVega/ISTQB-Study-App/compare/v1.7.0...v1.8.0) (2026-12-11)
 
 ### ✨ Features
