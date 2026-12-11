@@ -2,8 +2,8 @@
   "name": "istqb-study-app",
   "deploy": {
     "install": "npm ci",
-    "build": "npm run build --workspace=packages/shared && npm run build --workspace=packages/web",
-    "output_directory": "packages/web/out"
+    "build": "npm run build --workspace=packages/shared && npm run build --workspace=packages/api && npm run build --workspace=packages/web && npx @aws-amplifygen3/adapter-nodejs build --entrypoint packages/api/dist/index.js --route /api --static-dir packages/web/out",
+    "output_directory": ".amplify"
   },
   "spa_fallback": "/index.html",
   "env": {

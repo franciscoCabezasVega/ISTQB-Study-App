@@ -9,7 +9,7 @@ export interface Config {
 }
 
 export const config: Config = {
-  port: parseInt(process.env.API_PORT || '3001'),
+  port: parseInt(process.env.PORT || process.env.API_PORT || '3001'),
   nodeEnv: process.env.NODE_ENV || 'development',
   corsOrigins: (process.env.CORS_ORIGIN || 'http://localhost:3000')
     .split(',')

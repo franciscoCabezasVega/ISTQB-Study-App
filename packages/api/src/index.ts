@@ -66,7 +66,7 @@ app.use((req, res) => {
 
 // Iniciar servidor
 const port = config.port;
-app.listen(port, () => {
+app.listen(port, process.env.HOST || '0.0.0.0', () => {
   console.log(`
 ╔════════════════════════════════════════════════════════╗
 ║   📚 ISTQB Study App - API Server                       ║
