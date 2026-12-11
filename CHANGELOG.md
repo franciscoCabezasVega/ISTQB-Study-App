@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [1.7.0](https://github.com/franciscoCabezasVega/ISTQB-Study-App/compare/v1.6.1...v1.7.0) (2026-12-11)
+
+### ✨ Features
+
+* **legal:** páginas de privacidad y términos de uso (ES/EN) ([541e461](https://github.com/franciscoCabezasVega/ISTQB-Study-App/commit/541e46162ad4e7bc4172c0a34f29402faa770116))
+
+### 🐛 Bug Fixes
+
+* **web:** bienvenida con nombre de pila, Progreso más ordenado en móvil y cabecera sin código muerto ([e81e94a](https://github.com/franciscoCabezasVega/ISTQB-Study-App/commit/e81e94ae7d53ec7c79fd148c08fd5049cdc266ae))
+
 ## [1.6.1](https://github.com/franciscoCabezasVega/ISTQB-Study-App/compare/v1.6.0...v1.6.1) (2026-12-11)
 
 ### 🐛 Bug Fixes
