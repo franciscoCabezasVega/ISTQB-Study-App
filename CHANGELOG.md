@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [1.6.0](https://github.com/franciscoCabezasVega/ISTQB-Study-App/compare/v1.5.0...v1.6.0) (2026-12-11)
+
+### ✨ Features
+
+* **theme:** restaura la opción «Sistema» como valor por defecto, con etiqueta solo en escritorio ([907c7a9](https://github.com/franciscoCabezasVega/ISTQB-Study-App/commit/907c7a922f77c22b9539a436ae9f9f516d1cd4a7))
+
+### 📝 Documentation
+
+* reemplaza la guía de Render por DEPLOYMENT (Amplify) y quita referencias a Render ([c06df52](https://github.com/franciscoCabezasVega/ISTQB-Study-App/commit/c06df527e05b8e5ba2e75a0485329dac076aa15c))
+
 ## [1.5.0](https://github.com/franciscoCabezasVega/ISTQB-Study-App/compare/v1.4.2...v1.5.0) (2026-12-11)
 
 ### ✨ Features
