@@ -74,3 +74,5 @@ yarn-error.log
 .node_repl_history
 
 .github/agents
+# Capturas y trazas del MCP de Playwright
+.playwright-mcp/
