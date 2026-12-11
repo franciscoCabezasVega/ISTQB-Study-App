@@ -34,19 +34,23 @@ export class AuthService {
       throw { statusCode: 500, message: 'Failed to create user' };
     }
 
-    // Crear registro de usuario en tabla users
+    // Crear registro de usuario en tabla users. El trigger on_auth_user_created
+    // (migrations/20261211000000_auto_create_user_profile.sql) ya puede haberlo creado,
+    // por eso es upsert: así funciona con o sin trigger y fija el nombre indicado.
     const userId = authData.user.id;
     const { data: userData, error: userError } = await supabase
       .from('users')
-      .insert({
-        id: userId,
-        email,
-        full_name: fullName,
-        language: 'es',
-        theme: 'system',
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      })
+      .upsert(
+        {
+          id: userId,
+          email,
+          full_name: fullName,
+          language: 'es',
+          theme: 'system',
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: 'id' }
+      )
       .select()
       .single();
 

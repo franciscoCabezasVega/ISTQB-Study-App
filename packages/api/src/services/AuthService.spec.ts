@@ -26,6 +26,7 @@ describe('AuthService', () => {
   let mockFrom: jest.Mock;
   let mockSelect: jest.Mock;
   let mockInsert: jest.Mock;
+  let mockUpsert: jest.Mock;
   let mockUpdate: jest.Mock;
   let mockEq: jest.Mock;
   let mockSingle: jest.Mock;
@@ -44,9 +45,11 @@ describe('AuthService', () => {
     mockEq = jest.fn().mockReturnValue({ single: mockSingle, select: jest.fn().mockReturnValue({ single: mockSingle }) });
     mockSelect = jest.fn().mockReturnValue({ eq: mockEq, single: mockSingle });
     mockInsert = jest.fn().mockReturnValue({ select: mockSelect });
+    mockUpsert = jest.fn().mockReturnValue({ select: mockSelect });
     mockUpdate = jest.fn().mockReturnValue({ eq: mockEq, select: mockSelect });
     mockFrom = jest.fn().mockReturnValue({
       insert: mockInsert,
+      upsert: mockUpsert,
       select: mockSelect,
       update: mockUpdate,
     });
@@ -110,7 +113,10 @@ describe('AuthService', () => {
         },
       });
       expect(mockFrom).toHaveBeenCalledWith('users');
-      expect(mockInsert).toHaveBeenCalled();
+      expect(mockUpsert).toHaveBeenCalledWith(
+        expect.objectContaining({ id: 'user-123', full_name: 'Test User' }),
+        { onConflict: 'id' }
+      );
       expect(result.user).toEqual(mockUserData);
       expect(result.session?.access_token).toBe('token-123');
       expect(result.confirmationRequired).toBe(false);
