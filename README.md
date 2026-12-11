@@ -252,7 +252,7 @@ npm run build --workspace=packages/web
 - [Architecture Overview](./docs/ARCHITECTURE.md)
 - [Testing Guidelines](./docs/TESTING_GUIDELINES.md)
 - [Versioning Guide](./docs/VERSIONING_GUIDE.md)
-- [Deployment Guide](./docs/RENDER_DEPLOY_GUIDE.md)
+- [Deployment Guide](./docs/DEPLOYMENT.md)
 
 ## 📖 ISTQB Topics Covered
 
@@ -342,12 +342,11 @@ This project was developed with the assistance of:
 
 - **[GitHub Copilot](https://github.com/features/copilot)** - AI pair programmer that accelerated development and improved code quality
 - **[Supabase MCP](https://supabase.com/docs/guides/getting-started/mcp)** - Model Context Protocol integration for seamless database operations
-- **[Render MCP](https://render.com/docs/mcp-server)** - Model Context Protocol integration for streamlined deployment and infrastructure management
 
 ### Built With
 - [Next.js](https://nextjs.org/) - React framework
 - [Supabase](https://supabase.com/) - Backend as a Service
-- [Render](https://render.com/) - Cloud hosting platform
+- [AWS Amplify](https://aws.amazon.com/amplify/) - Cloud hosting platform
 - [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
 - [TypeScript](https://www.typescriptlang.org/) - Type-safe JavaScript
 

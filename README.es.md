@@ -252,7 +252,7 @@ npm run build --workspace=packages/web
 - [Descripción de Arquitectura](./docs/ARCHITECTURE.md)
 - [Guías de Testing](./docs/TESTING_GUIDELINES.md)
 - [Guía de Versionado](./docs/VERSIONING_GUIDE.md)
-- [Guía de Despliegue](./docs/RENDER_DEPLOY_GUIDE.md)
+- [Guía de Despliegue](./docs/DEPLOYMENT.es.md)
 
 ## 📖 Temas ISTQB Cubiertos
 
@@ -342,12 +342,11 @@ Este proyecto fue desarrollado con la asistencia de:
 
 - **[GitHub Copilot](https://github.com/features/copilot)** - Programador de pares con IA que aceleró el desarrollo y mejoró la calidad del código
 - **[Supabase MCP](https://supabase.com/docs/guides/getting-started/mcp)** - Integración del Protocolo de Contexto de Modelo para operaciones de base de datos sin problemas
-- **[Render MCP](https://render.com/docs/mcp-server)** - Integración del Protocolo de Contexto de Modelo para gestión optimizada de despliegue e infraestructura
 
 ### Construido Con
 - [Next.js](https://nextjs.org/) - Framework de React
 - [Supabase](https://supabase.com/) - Backend como Servicio
-- [Render](https://render.com/) - Plataforma de hosting en la nube
+- [AWS Amplify](https://aws.amazon.com/amplify/) - Plataforma de hosting en la nube
 - [Tailwind CSS](https://tailwindcss.com/) - Framework CSS utility-first
 - [TypeScript](https://www.typescriptlang.org/) - JavaScript con tipos
 
