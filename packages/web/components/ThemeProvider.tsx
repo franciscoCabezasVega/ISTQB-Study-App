@@ -21,7 +21,17 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       });
     };
 
-    applyTheme(theme === 'dark');
+    if (theme !== 'system') {
+      applyTheme(theme === 'dark');
+      return;
+    }
+
+    // 'system': seguir la preferencia del sistema operativo y reaccionar a sus cambios
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    applyTheme(media.matches);
+    const onChange = (e: MediaQueryListEvent) => applyTheme(e.matches);
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
   }, [theme]);
 
   return <>{children}</>;

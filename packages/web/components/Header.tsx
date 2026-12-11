@@ -81,7 +81,7 @@ export const Header: React.FC = React.memo(() => {
                   {t('nav.achievements')}
                 </Link>
                 <StreakCounter compact />
-                <ThemeSelector />
+                <ThemeSelector showSystemLabel />
                 <LanguageSelector />
                 
                 {/* Avatar con dropdown */}
@@ -180,7 +180,7 @@ export const Header: React.FC = React.memo(() => {
             )}
             {!user && (
               <div className="flex items-center gap-2">
-                <ThemeSelector />
+                <ThemeSelector showSystemLabel />
                 <LanguageSelector />
                 {!shouldHideSignInButton && (
                   <Link href="/auth/signin">

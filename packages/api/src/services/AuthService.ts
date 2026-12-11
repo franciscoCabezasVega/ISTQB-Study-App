@@ -43,7 +43,7 @@ export class AuthService {
         email,
         full_name: fullName,
         language: 'es',
-        theme: 'light',
+        theme: 'system',
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
       })

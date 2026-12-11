@@ -97,10 +97,10 @@ router.put('/theme', authenticateToken, async (req: AuthRequest, res: Response) 
       });
     }
 
-    if (!theme || !['light', 'dark'].includes(theme)) {
+    if (!theme || !['light', 'dark', 'system'].includes(theme)) {
       return res.status(400).json({
         statusCode: 400,
-        error: 'Invalid theme. Must be "light" or "dark"',
+        error: 'Invalid theme. Must be "light", "dark" or "system"',
       });
     }
 

@@ -6,7 +6,7 @@ export interface User {
   created_at: string;
   updated_at: string;
   language: 'es' | 'en';
-  theme: 'light' | 'dark';
+  theme: 'light' | 'dark' | 'system';
 }
 
 export interface AuthResponse {

@@ -252,7 +252,7 @@ class APIClient {
     return this.client.put('/users/language', { language });
   }
 
-  updateThemePreference(theme: 'light' | 'dark') {
+  updateThemePreference(theme: 'light' | 'dark' | 'system') {
     return this.client.put('/users/theme', { theme });
   }
 

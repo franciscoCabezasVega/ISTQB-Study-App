@@ -25,7 +25,7 @@ class UserService {
         email: data.email,
         full_name: data.full_name,
         language: data.language || 'es',
-        theme: data.theme || 'light',
+        theme: data.theme || 'system',
         created_at: data.created_at,
         updated_at: data.updated_at,
       };
@@ -72,7 +72,7 @@ class UserService {
   /**
    * Actualizar tema
    */
-  async updateThemePreference(userId: string, theme: 'light' | 'dark'): Promise<User> {
+  async updateThemePreference(userId: string, theme: 'light' | 'dark' | 'system'): Promise<User> {
     try {
       const { data, error } = await supabase
         .from('users')

@@ -19,21 +19,34 @@ const MoonIcon = () => (
   </svg>
 );
 
-type ThemeOption = 'light' | 'dark';
+const MonitorIcon = () => (
+  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <rect x="2" y="3" width="20" height="14" rx="2" />
+    <path strokeLinecap="round" strokeLinejoin="round" d="M8 21h8M12 17v4" />
+  </svg>
+);
 
-export function ThemeSelector() {
+type ThemeOption = 'light' | 'dark' | 'system';
+
+interface ThemeSelectorProps {
+  /** Muestra el nombre de la opción «Sistema» junto al icono solo en escritorio (lg+). */
+  showSystemLabel?: boolean;
+}
+
+export function ThemeSelector({ showSystemLabel = false }: ThemeSelectorProps) {
   const { theme, setTheme } = useUIStore();
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
   const { t } = useTranslation();
 
   const options: { value: ThemeOption; label: string; icon: React.ReactNode }[] = [
+    { value: 'system', label: t('common.system'), icon: <MonitorIcon /> },
     { value: 'light', label: t('common.light'), icon: <SunIcon /> },
     { value: 'dark', label: t('common.dark'), icon: <MoonIcon /> },
   ];
 
   const handleSetTheme = (value: ThemeOption) => {
     setTheme(value);
-    if (isAuthenticated && (value === 'light' || value === 'dark')) {
+    if (isAuthenticated) {
       apiClient.updateThemePreference(value).catch(() => {/* silent fail */});
     }
   };
@@ -54,7 +67,7 @@ export function ThemeSelector() {
           aria-label={label}
           title={label}
           className={`
-            relative p-2 rounded-lg transition-all duration-200 cursor-pointer
+            relative p-2 rounded-lg transition-all duration-200 cursor-pointer flex items-center gap-1.5
             ${theme === value
               ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
               : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:bg-gray-200/60 dark:hover:bg-gray-700/60'
@@ -62,6 +75,9 @@ export function ThemeSelector() {
           `}
         >
           {icon}
+          {showSystemLabel && value === 'system' && (
+            <span className="hidden lg:inline text-sm font-medium pr-0.5">{label}</span>
+          )}
         </button>
       ))}
     </div>

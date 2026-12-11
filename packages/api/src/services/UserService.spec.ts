@@ -120,7 +120,7 @@ describe('UserService', () => {
 
       const result = await UserService.getUserProfile('user-123');
 
-      expect(result?.theme).toBe('light');
+      expect(result?.theme).toBe('system');
     });
   });
 
