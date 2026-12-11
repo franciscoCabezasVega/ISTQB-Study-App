@@ -58,10 +58,10 @@ export const Header: React.FC = React.memo(() => {
     <header className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-b border-gray-200/60 dark:border-gray-700/50 sticky top-0 z-50 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <div className="flex justify-between items-center">
-          <Link href="/" className="text-xl sm:text-2xl font-bold text-blue-600 dark:text-blue-400 flex items-center gap-2">
+          <Link href="/" className="text-xl sm:text-2xl font-bold text-blue-600 dark:text-blue-400 flex items-center gap-2 min-h-11 min-w-11">
             <span className="text-2xl">📚</span>
             <span className="hidden xs:inline">ISTQB</span>
-            <span>Study</span>
+            <span className="max-[380px]:hidden">Study</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -146,6 +146,7 @@ export const Header: React.FC = React.memo(() => {
               </>
             ) : (
               <>
+                <ThemeSelector showSystemLabel />
                 <LanguageSelector />
                 {!shouldHideSignInButton && (
                   <Link href="/auth/signin">
@@ -164,7 +165,7 @@ export const Header: React.FC = React.memo(() => {
             {user && (
               <button
                 onClick={() => setShowMobileMenu(!showMobileMenu)}
-                className="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition"
+                className="p-2.5 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition"
                 aria-label="Toggle menu"
               >
                 {showMobileMenu ? (

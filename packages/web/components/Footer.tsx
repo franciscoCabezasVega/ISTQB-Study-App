@@ -19,7 +19,7 @@ export const Footer: React.FC = React.memo(() => {
 
   return (
     <footer className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border-t border-gray-200/60 dark:border-gray-700/50 mt-auto transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 sm:pb-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Columna 1: About */}
           <div>
@@ -40,7 +40,7 @@ export const Footer: React.FC = React.memo(() => {
               <li>
                 <Link 
                   href="/study" 
-                  className="text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
+                  className="inline-flex items-center min-h-11 sm:min-h-0 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
                 >
                   {t('nav.study')}
                 </Link>
@@ -48,7 +48,7 @@ export const Footer: React.FC = React.memo(() => {
               <li>
                 <Link 
                   href="/exam" 
-                  className="text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
+                  className="inline-flex items-center min-h-11 sm:min-h-0 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
                 >
                   {t('nav.exam')}
                 </Link>
@@ -56,7 +56,7 @@ export const Footer: React.FC = React.memo(() => {
               <li>
                 <Link 
                   href="/progress" 
-                  className="text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
+                  className="inline-flex items-center min-h-11 sm:min-h-0 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400"
                 >
                   {t('nav.progress')}
                 </Link>
@@ -66,7 +66,7 @@ export const Footer: React.FC = React.memo(() => {
                   href="https://github.com/franciscoCabezasVega/istqb-study-app" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-1"
+                  className="min-h-11 sm:min-h-0 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-1"
                 >
                   <span>GitHub</span>
                   <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
@@ -105,7 +105,7 @@ export const Footer: React.FC = React.memo(() => {
                 href="https://github.com/franciscoCabezasVega/istqb-study-app/blob/main/CHANGELOG.md"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
+                className="min-h-11 sm:min-h-0 text-xs text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
               >
                 {t('footer.viewChangelog')}
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -123,11 +123,11 @@ export const Footer: React.FC = React.memo(() => {
               © {currentYear || '...'} ISTQB Study App. {t('footer.rights')}
             </p>
             <div className="flex items-center gap-4 text-xs text-gray-500 dark:text-gray-500">
-              <a href="#" className="hover:text-blue-600 dark:hover:text-blue-400">
+              <a href="#" className="inline-flex items-center min-h-11 sm:min-h-0 px-2 hover:text-blue-600 dark:hover:text-blue-400">
                 {t('footer.privacy')}
               </a>
               <span>•</span>
-              <a href="#" className="hover:text-blue-600 dark:hover:text-blue-400">
+              <a href="#" className="inline-flex items-center min-h-11 sm:min-h-0 px-2 hover:text-blue-600 dark:hover:text-blue-400">
                 {t('footer.terms')}
               </a>
             </div>

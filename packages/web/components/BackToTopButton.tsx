@@ -32,7 +32,7 @@ export const BackToTopButton: React.FC = () => {
       onClick={handleClick}
       title={t('common.backToTop')}
       aria-label={t('common.backToTop')}
-      className="fixed bottom-6 right-6 z-40 flex items-center justify-center w-10 h-10 bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white rounded-full shadow-lg transition-all hover:shadow-xl hover:-translate-y-0.5"
+      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center justify-center w-11 h-11 bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400 text-white rounded-full shadow-lg transition-all hover:shadow-xl hover:-translate-y-0.5"
     >
       <svg
         className="w-5 h-5"

@@ -21,6 +21,14 @@ export function ServiceWorkerRegistration() {
   useEffect(() => {
     if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return;
 
+    // En desarrollo no se registra: el SW cachea compilaciones antiguas y desincroniza
+    // el HTML con el cliente (errores de hidratación). Se limpia el que haya quedado.
+    if (process.env.NODE_ENV !== 'production') {
+      navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => r.unregister()));
+      caches.keys().then((keys) => keys.forEach((k) => caches.delete(k)));
+      return;
+    }
+
     navigator.serviceWorker
       .register('/service-worker.js', { scope: '/' })
       .then((registration) => {

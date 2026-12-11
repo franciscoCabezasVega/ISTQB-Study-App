@@ -67,7 +67,7 @@ export function ThemeSelector({ showSystemLabel = false }: ThemeSelectorProps) {
           aria-label={label}
           title={label}
           className={`
-            relative p-2 rounded-lg transition-all duration-200 cursor-pointer flex items-center gap-1.5
+            relative p-3 sm:p-2 rounded-lg transition-all duration-200 cursor-pointer flex items-center gap-1.5
             ${theme === value
               ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400 shadow-sm'
               : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:bg-gray-200/60 dark:hover:bg-gray-700/60'

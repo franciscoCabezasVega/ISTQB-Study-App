@@ -127,7 +127,7 @@ function SigninForm() {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200"
+                className="absolute right-1 top-1/2 -translate-y-1/2 p-2.5 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200"
               >
                 {showPassword ? (
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -161,7 +161,7 @@ function SigninForm() {
             </div>
             <Link
               href="/auth/forgot-password"
-              className="text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+              className="inline-flex items-center min-h-11 sm:min-h-0 text-sm text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
             >
               {t('auth.forgotPassword')}
             </Link>
@@ -180,7 +180,7 @@ function SigninForm() {
 
         <p className="text-center text-gray-600 dark:text-gray-400 mt-4">
           {t('auth.dontHaveAccount')}{' '}
-          <Link href="/auth/signup" className="text-blue-600 font-bold">
+          <Link href="/auth/signup" className="inline-block py-2.5 sm:py-0 text-blue-600 font-bold">
             {t('auth.signupHere')}
           </Link>
         </p>
