@@ -1,9 +1,62 @@
 {
   "name": "istqb-study-app",
   "deploy": {
-    "install": "npm ci",
+    "install": "npm ci --include=dev",
     "build": "npm run build --workspace=packages/shared && npm run build --workspace=packages/api && npm run build --workspace=packages/web && npx @aws-amplifygen3/adapter-nodejs build --entrypoint packages/api/dist/index.js --route /api --static-dir packages/web/out",
     "output_directory": ".amplify"
+  },
+  "routes": {
+    "/achievements": {
+      "to": "/achievements.html"
+    },
+    "/auth/callback": {
+      "to": "/auth/callback.html"
+    },
+    "/auth/forgot-password": {
+      "to": "/auth/forgot-password.html"
+    },
+    "/auth/reset-password": {
+      "to": "/auth/reset-password.html"
+    },
+    "/auth/signin": {
+      "to": "/auth/signin.html"
+    },
+    "/auth/signup": {
+      "to": "/auth/signup.html"
+    },
+    "/exam": {
+      "to": "/exam.html"
+    },
+    "/exam/results": {
+      "to": "/exam/results.html"
+    },
+    "/exam/session": {
+      "to": "/exam/session.html"
+    },
+    "/offline": {
+      "to": "/offline.html"
+    },
+    "/progress": {
+      "to": "/progress.html"
+    },
+    "/settings/reminders": {
+      "to": "/settings/reminders.html"
+    },
+    "/settings/reports": {
+      "to": "/settings/reports.html"
+    },
+    "/study": {
+      "to": "/study.html"
+    },
+    "/study/review": {
+      "to": "/study/review.html"
+    },
+    "/study/session": {
+      "to": "/study/session.html"
+    },
+    "/index": {
+      "to": "/index.html"
+    }
   },
   "spa_fallback": "/index.html",
   "env": {
