@@ -1,0 +1,74 @@
+# Pipeline de GitLab (espejo del CI de GitHub Actions: .github/workflows/ci.yml).
+# El despliegue NO se hace desde aquí: lo hace Amplify desde GitHub (push a main).
+
+default:
+  image: node:22
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+  before_script:
+    - npm ci --cache .npm --prefer-offline
+
+stages:
+  - validate
+  - build
+  - test
+  - security
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+
+variables:
+  # Valores de relleno para compilar el web; si defines estas variables en
+  # Settings > CI/CD > Variables, esas tienen prioridad sobre las de aquí.
+  NEXT_PUBLIC_SUPABASE_URL: "https://placeholder.supabase.co"
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: "placeholder-anon-key"
+  NEXT_PUBLIC_API_URL: "/api"
+
+type-check:
+  stage: validate
+  script:
+    - npm run type-check
+
+lint:
+  stage: validate
+  allow_failure: true # igual que en GitHub (continue-on-error)
+  script:
+    - npm run lint
+
+build-backend:
+  stage: build
+  needs: [type-check]
+  script:
+    - npm run build --workspace=packages/api
+    - test -d packages/api/dist
+
+build-frontend:
+  stage: build
+  needs: [type-check]
+  script:
+    - npm run build --workspace=packages/web
+
+test-api:
+  stage: test
+  needs: [type-check]
+  script:
+    - npm run test --workspace=packages/api --if-present
+
+test-web:
+  stage: test
+  needs: [type-check]
+  script:
+    - npm run test:run --workspace=packages/web --if-present
+
+# Escaneos de seguridad con las plantillas oficiales de GitLab.
+include:
+  - template: Security/SAST.gitlab-ci.yml
+  - template: Security/Secret-Detection.gitlab-ci.yml

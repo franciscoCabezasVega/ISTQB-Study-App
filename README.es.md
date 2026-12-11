@@ -10,6 +10,7 @@
 [![Reminder Scheduler](https://github.com/franciscoCabezasVega/ISTQB-Study-App/actions/workflows/reminder-scheduler.yml/badge.svg)](https://github.com/franciscoCabezasVega/ISTQB-Study-App/actions/workflows/reminder-scheduler.yml)
 [![Release](https://github.com/franciscoCabezasVega/ISTQB-Study-App/actions/workflows/release.yml/badge.svg)](https://github.com/franciscoCabezasVega/ISTQB-Study-App/actions/workflows/release.yml)
 [![CI/CD - Build and Test](https://github.com/franciscoCabezasVega/ISTQB-Study-App/actions/workflows/ci.yml/badge.svg)](https://github.com/franciscoCabezasVega/ISTQB-Study-App/actions/workflows/ci.yml)
+[![GitLab Pipeline](https://gitlab.com/franciscoCabezasVega/ISTQB-Study-App/badges/main/pipeline.svg)](https://gitlab.com/franciscoCabezasVega/ISTQB-Study-App/-/pipelines)
 
 **Español** | **[English](README.md)**
 
@@ -18,6 +19,8 @@ Una Aplicación Web Progresiva (PWA) para ayudar a estudiantes a prepararse para
 🚀 **[Demo en Vivo](https://istqb-study-app.amplify.app/)** 🚀
 
 [Características](#-características) • [Stack Tecnológico](#-stack-tecnológico) • [Inicio Rápido](#-inicio-rápido) • [Documentación](#-documentación) • [Contribuir](#-contribuir)
+
+> Espejo en [GitHub](https://github.com/franciscoCabezasVega/ISTQB-Study-App) y [GitLab](https://gitlab.com/franciscoCabezasVega/ISTQB-Study-App); ambos ejecutan CI. El despliegue es automático desde `main` de GitHub hacia AWS Amplify.
 
 </div>
 
