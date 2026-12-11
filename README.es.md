@@ -15,7 +15,7 @@
 
 Una Aplicación Web Progresiva (PWA) para ayudar a estudiantes a prepararse para la certificación ISTQB Foundation Level.
 
-🚀 **[Demo en Vivo](https://istqb-frontend.onrender.com/)** 🚀
+🚀 **[Demo en Vivo](https://istqb-study-app.amplify.app/)** 🚀
 
 [Características](#-características) • [Stack Tecnológico](#-stack-tecnológico) • [Inicio Rápido](#-inicio-rápido) • [Documentación](#-documentación) • [Contribuir](#-contribuir)
 

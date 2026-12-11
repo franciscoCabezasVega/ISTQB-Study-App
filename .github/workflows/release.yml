@@ -139,5 +139,5 @@ jobs:
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "📌 Commit desplegado: \`$CURRENT_SHA\`" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
-          echo "✅ API: https://istqb-api-free.onrender.com" >> $GITHUB_STEP_SUMMARY
-          echo "✅ Frontend: https://istqb-frontend-static.onrender.com" >> $GITHUB_STEP_SUMMARY
+          echo "✅ API: https://istqb-study-app.amplify.app/api" >> $GITHUB_STEP_SUMMARY
+          echo "✅ Frontend: https://istqb-study-app.amplify.app" >> $GITHUB_STEP_SUMMARY

@@ -36,8 +36,8 @@ jobs:
         run: |
           set -euo pipefail
 
-          URL="${SCHEDULER_URL:-https://istqb-api-free.onrender.com/api/scheduler/reminders/process}"
-          HEALTH_URL="https://istqb-api-free.onrender.com/health"
+          URL="${SCHEDULER_URL:-https://istqb-study-app.amplify.app/api/scheduler/reminders/process}"
+          HEALTH_URL="https://istqb-study-app.amplify.app/"
           echo "Triggering scheduler at ${URL}"
 
           MAX_ATTEMPTS=4
@@ -46,7 +46,7 @@ jobs:
           while [ ${ATTEMPT} -le ${MAX_ATTEMPTS} ]; do
             echo "Attempt ${ATTEMPT}/${MAX_ATTEMPTS}"
 
-            # En plan Free de Render, el servicio puede estar dormido y tardar en despertar.
+            # Warm-up barato (heredado de Render Free); en Amplify no hay cold start largo.
             # Hacemos warm-up best effort para reducir timeouts en el endpoint de scheduler.
             curl -sS -o /dev/null --max-time 60 --connect-timeout 10 "${HEALTH_URL}" || true
 
